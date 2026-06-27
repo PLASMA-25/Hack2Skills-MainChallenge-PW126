@@ -179,7 +179,7 @@ export default function DashboardPage() {
   const totalTodos = todos.length;
 
   return (
-    <div className="dash">
+    <div className="dash" role="main" aria-label="Dashboard">
       {/* TOAST */}
       <AnimatePresence>
         {toast && (
@@ -193,7 +193,7 @@ export default function DashboardPage() {
       </AnimatePresence>
 
       {/* HEADER */}
-      <motion.header className="dash-header"
+      <motion.header className="dash-header" role="banner"
         initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }}>
         <div className="dash-header-brand">
           <div className="dash-logo">MA</div>
@@ -455,7 +455,7 @@ export default function DashboardPage() {
               <span>AI Counselor</span>
               <small>Ask me anything or update your schedule</small>
             </div>
-            <div className="chat-messages">
+            <div className="chat-messages" role="log" aria-label="Chat messages" aria-live="polite">
               {messages.length === 0 && (
                 <div className="chat-welcome">
                   <span className="chat-welcome-icon">🧠</span>
@@ -479,7 +479,7 @@ export default function DashboardPage() {
               )}
               <div ref={chatBottom} />
             </div>
-            <form className="chat-input" onSubmit={sendChat}>
+            <form className="chat-input" onSubmit={sendChat} aria-label="Send message">
               <input value={chatInput} onChange={(e) => setChatInput(e.target.value)}
                 placeholder="Type a message…" disabled={chatLoading} />
               <button type="submit" disabled={chatLoading || !chatInput.trim()}>

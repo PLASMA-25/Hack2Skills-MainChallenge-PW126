@@ -24,7 +24,7 @@ export default function LandingPage() {
   if (showAuth) return <AuthPage />;
 
   return (
-    <div className="landing">
+    <div className="landing" role="main" aria-label="MindAnchor landing page">
       <div className="landing-bg-orb landing-bg-orb-1" />
       <div className="landing-bg-orb landing-bg-orb-2" />
       <div className="landing-bg-orb landing-bg-orb-3" />
@@ -42,7 +42,7 @@ export default function LandingPage() {
       </motion.nav>
 
       {/* HERO */}
-      <section className="landing-hero">
+      <section className="landing-hero" aria-label="Hero">
         <motion.div className="landing-hero-badge" {...fadeUp(0.15)}>
           For JEE, NEET, UPSC, GATE & Board Exam students
         </motion.div>
@@ -67,7 +67,7 @@ export default function LandingPage() {
       </section>
 
       {/* FEATURES */}
-      <section className="landing-features">
+      <section className="landing-features" aria-label="Features">
         <motion.h2 className="landing-section-title" {...fadeUp(0.2)}>
           Everything you need to <span className="gradient-text">stay on track</span>
         </motion.h2>
