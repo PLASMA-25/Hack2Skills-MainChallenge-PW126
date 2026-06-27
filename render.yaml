@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: mindanchor
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: AUTH_JWT_SECRET
+        generateValue: true
+      - key: AUTH_JWT_TTL_SECONDS
+        value: "1800"
+      - key: RESEND_API_KEY
+        sync: false
+      - key: AUTH_EMAIL_FROM
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: AUTH_OAUTH_CALLBACK_URL
+        sync: false
+      - key: AUTH_FRONTEND_BASE_URL
+        sync: false
+      - key: MAX_SESSIONS_PER_USER
+        value: "5"
+      - key: CORS_ORIGINS
+        sync: false
