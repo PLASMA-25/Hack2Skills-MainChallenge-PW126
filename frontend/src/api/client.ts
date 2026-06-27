@@ -19,5 +19,6 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
     const err = await res.json().catch(() => ({ detail: res.statusText }));
     throw new Error(err.detail || res.statusText);
   }
+  if (res.status === 204) return undefined as T;
   return res.json();
 }
